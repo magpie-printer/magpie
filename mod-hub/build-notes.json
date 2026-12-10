@@ -1,0 +1,90 @@
+{
+  "2040-bed-connector": {
+    "category": "Frame and bed",
+    "fit": "Uses 2040 extrusion for the bed mounting plate. Accepts two-hole Ender 3 or four-hole POM nuts.",
+    "tasks": ["ender"]
+  },
+  "2040-extrusion-mod": {
+    "category": "Frame and bed",
+    "fit": "Replaces the rear 400 mm 2020 extrusion with 2040 for Ender 3 conversions.",
+    "companions": ["xy-end-stop", "z-axis-lead-screw-mod"],
+    "tasks": ["ender"]
+  },
+  "anti-rub-y-carriages": {
+    "category": "Motion",
+    "fit": "Addresses belts rubbing at the Y carriages.",
+    "caution": "The author expects this mod to need print supports.",
+    "keywords": ["belt rub", "belt rubbing"],
+    "tasks": ["belt"]
+  },
+  "attachable-spool-holder": {
+    "category": "Accessories",
+    "fit": "Attachable spool holder for the Magpie."
+  },
+  "bl-touch-mount": {
+    "category": "Toolhead",
+    "fit": "Mounts a BLTouch to the back of the Magpie toolhead.",
+    "keywords": ["bltouch", "bl touch", "probe"]
+  },
+  "bondtech-lgx-lite-v2-extruder-mod": {
+    "category": "Toolhead",
+    "fit": "Fits a Bondtech LGX Lite v2. Two bolts attach it to the belt connector, and three attach the connector to the carriage.",
+    "hardware": "5 M3×12 bolts and 11 M3 nuts for the build, plus 3 more M3×12 bolts for the optional umbilical guide.",
+    "keywords": ["lgx lite"]
+  },
+  "bowden-tube-holder": {
+    "category": "Accessories",
+    "fit": "Clips standard PTFE tubing to the top of an open Magpie frame."
+  },
+  "extrusion-mounted-electronics": {
+    "category": "Electronics",
+    "fit": "Mounts electronics on the rear extrusion without a laser-cut acrylic electronics panel."
+  },
+  "independent-z-motors": {
+    "category": "Z axis",
+    "fit": "Three independent Z motors for Z tilt.",
+    "hardware": "3 motors with integrated 400 mm lead screws, 8 M3×14 screws, and the independent-motor acrylic bottom panel.",
+    "caution": "Keep the Z rods for structure. The author excludes the linear bearings and clamps.",
+    "tasks": ["z"]
+  },
+  "led-light-bar": {
+    "category": "Electronics",
+    "fit": "Adds illumination and a camera bracket for remote monitoring."
+  },
+  "mini-12864-mount": {
+    "category": "Electronics",
+    "fit": "Uses the linked MINI 12864 LCD housing and longer M3 fasteners.",
+    "keywords": ["screen", "display"]
+  },
+  "sherpa-mini-v2-extruder-mod": {
+    "category": "Toolhead",
+    "fit": "Adapts the toolhead for a Sherpa Mini v2 extruder.",
+    "hardware": "2 M3×20 bolts and 2 M3 hex nuts.",
+    "caution": "The author’s text guide specifies a Revision 1 toolhead.",
+    "fit_source": "Readme.txt"
+  },
+  "xy-end-stop": {
+    "category": "Motion",
+    "fit": "Adds physical X/Y endstops for controllers without sensorless homing."
+  },
+  "z-tensioner-pulley-cover": {
+    "category": "Z axis",
+    "fit": "Captures the Z tensioner pulley if it lifts out of the track.",
+    "hardware": "2 M3×40 bolts and 1 M3×8 bolt.",
+    "caution": "Installation requires drilling a hole in the tensioner extension for the M3×8 bolt."
+  },
+  "z-axis-lead-screw-mod": {
+    "category": "Z axis",
+    "fit": "Single NEMA 17 motor coupled to a separate 8 mm lead screw by a short belt.",
+    "hardware": "2 × 608 bearings, a 160 mm GT2 loop, 20-tooth pulleys with 5 mm and 8 mm bores, and M3 fasteners.",
+    "caution": "Keeps the stock 1 m Z belt. The upper bearing relies on friction and belt tension.",
+    "tasks": ["z"]
+  },
+  "magpie-mod-z-axis": {
+    "category": "Z axis",
+    "fit": "Single Ender 3 motor with reused lead screws and coupler.",
+    "hardware": "6 × 608 bearings, 4 M3×45 mm bolts, and a 5 × 8 mm coupler from the donor printer.",
+    "caution": "Keeps the belt path. The author reports about 5–8 mm less Z travel.",
+    "tasks": ["ender", "z"]
+  }
+}

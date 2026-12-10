@@ -1,54 +1,36 @@
-name: Build Mod Hub JSON
+name: Check Mod Hub
 
 on:
-  push:
-    branches: [ main ]
-    # Only run when things that affect the mod hub change
+  pull_request:
     paths:
       - 'Mods/**'
       - 'mod-hub/**'
-      - 'scripts/build_mod_hub.py'
-      - '.github/workflows/build-mod-hub.yml'
+      - 'scripts/**'
+      - '.github/**'
+  push:
+    branches-ignore: [main]
+    paths:
+      - 'Mods/**'
+      - 'mod-hub/**'
+      - 'scripts/**'
+      - '.github/**'
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  build-mod-hub:
+  check:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
-          fetch-depth: 0  # needed so we can push back changes
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
         with:
-          python-version: '3.x'
-
-      # If you ever add Python dependencies for the script,
-      # put them in requirements.txt and uncomment this.
-      # - name: Install dependencies
-      #   run: |
-      #     if [ -f requirements.txt ]; then
-      #       pip install -r requirements.txt
-      #     fi
-
-      - name: Run build_mod_hub.py
-        run: |
-          python scripts/build_mod_hub.py
-
-      - name: Commit mod-hub/mods.json if changed
-        run: |
-          if [[ -n "$(git status --porcelain mod-hub/mods.json)" ]]; then
-            echo "mods.json changed, committing..."
-            git config user.name "github-actions[bot]"
-            git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add mod-hub/mods.json
-            git commit -m "chore: update mod-hub/mods.json [skip ci]"
-            git push
-          else
-            echo "mod-hub/mods.json not changed, nothing to commit."
-          fi
+          python-version: '3.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -m unittest discover -s scripts -p 'test_mod_hub.py'
+      - run: node --check mod-hub/mod-hub.js
+      - run: python scripts/build_mod_hub.py --output "$RUNNER_TEMP/mods.json"

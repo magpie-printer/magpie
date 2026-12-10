@@ -1,50 +1,137 @@
 {
-  "generated_at": "2026-12-10T03:27:18.482064+00:00",
+  "catalog_updated": "2026-12-09",
   "mods": [
     {
       "id": "2040-bed-connector",
       "name": "2040 Bed Connector Mod",
-      "author": "**SpiteDriven**",
+      "author": "flymolo92, original design by SpiteDriven",
       "summary": "This mod enables the use of 2040 aluminum extrusion for the bed mounting plate. Note that the mounting pattern for the POM nut has been modified so it can accept both types (the ones with 2 screw holes as used on the ender 3 and the ones with 4).",
       "path": "Mods/2040 Bed Connector",
       "readme": "Mods/2040 Bed Connector/readme.md",
       "images": [
-        "https://raw.githubusercontent.com/flymolo92/magpie/refs/heads/main/Mods/2040%20Bed%20Connector/Part_Image.png",
-        "https://raw.githubusercontent.com/flymolo92/magpie/refs/heads/main/Mods/2040%20Bed%20Connector/Usage_Example.jpeg"
+        "Mods/2040 Bed Connector/Part_Image.png",
+        "Mods/2040 Bed Connector/Usage_Example.jpeg"
       ],
-      "last_modified": "2026-12-10"
+      "last_modified": "2026-05-11",
+      "formats": [
+        "STEP"
+      ],
+      "files": [
+        {
+          "path": "Mods/2040 Bed Connector/2040_bed_connector_rear_001.step",
+          "format": "STEP"
+        },
+        {
+          "path": "Mods/2040 Bed Connector/beefy_rear_coupler.step",
+          "format": "STEP"
+        }
+      ],
+      "details": {
+        "category": "Frame and bed",
+        "fit": "Uses 2040 extrusion for the bed mounting plate. Accepts two-hole Ender 3 or four-hole POM nuts.",
+        "tasks": [
+          "ender"
+        ]
+      }
     },
     {
       "id": "2040-extrusion-mod",
       "name": "2040 Extrusion Mod",
-      "author": "**SpiteDriven**",
+      "author": "SpiteDriven",
       "summary": "This mod replaces the 400mm 2020 extrusion on the rear of the Magpie with 400mm 2040 extrusion. Why? because it makes it easier for people to convert Ender 3's into Magpies, and that's always a good thing.",
       "path": "Mods/2040 Extrusion Mod",
       "readme": "Mods/2040 Extrusion Mod/readme.md",
       "images": [
-        "https://media.githubusercontent.com/media/magpie-printer/magpie/main/Mods/2040%20Extrusion%20Mod/images/thumbnail.png",
-        "https://media.githubusercontent.com/media/magpie-printer/magpie/main/Mods/2040%20Extrusion%20Mod/images/1.png",
-        "https://media.githubusercontent.com/media/magpie-printer/magpie/main/Mods/2040%20Extrusion%20Mod/images/2.png"
+        "Mods/2040 Extrusion Mod/images/thumbnail.png",
+        "Mods/2040 Extrusion Mod/images/1.png",
+        "Mods/2040 Extrusion Mod/images/2.png"
       ],
-      "last_modified": "2026-12-10"
+      "last_modified": "2026-12-01",
+      "formats": [
+        "STEP",
+        "FreeCAD"
+      ],
+      "files": [
+        {
+          "path": "Mods/2040 Extrusion Mod/CAD/2040_Extrusion_Mod.FCStd",
+          "format": "FreeCAD"
+        },
+        {
+          "path": "Mods/2040 Extrusion Mod/CAD/2040_Extrusion_Mod.step",
+          "format": "STEP"
+        },
+        {
+          "path": "Mods/2040 Extrusion Mod/STL/Rear_bottom_Left.step",
+          "format": "STEP"
+        },
+        {
+          "path": "Mods/2040 Extrusion Mod/STL/Rear_bottom_Right.step",
+          "format": "STEP"
+        },
+        {
+          "path": "Mods/2040 Extrusion Mod/STL/Rear_top_Left.step",
+          "format": "STEP"
+        },
+        {
+          "path": "Mods/2040 Extrusion Mod/STL/Rear_top_Right.step",
+          "format": "STEP"
+        }
+      ],
+      "details": {
+        "category": "Frame and bed",
+        "fit": "Replaces the rear 400 mm 2020 extrusion with 2040 for Ender 3 conversions.",
+        "companions": [
+          "xy-end-stop",
+          "z-axis-lead-screw-mod"
+        ],
+        "tasks": [
+          "ender"
+        ]
+      }
     },
     {
       "id": "anti-rub-y-carriages",
       "name": "Anti-Rub Y-Carriage Mod",
-      "author": "[https://github.com/owenwvaughn](https://github.com/owenwvaughn)",
+      "author": "owenwvaughn",
       "summary": "This mod serves to fix belt rubbing issues on some people's magpies. If you have that issue, this mod is for you.",
       "path": "Mods/Anti-Rub Y-Carriages",
       "readme": "Mods/Anti-Rub Y-Carriages/readme.md",
       "images": [
-        "https://media.githubusercontent.com/media/magpie-printer/magpie/main/Mods/Anti-Rub%20Y-Carriages/image.jpg"
+        "Mods/Anti-Rub Y-Carriages/image.jpg"
       ],
-      "last_modified": "2026-12-10"
+      "last_modified": "2026-12-01",
+      "formats": [
+        "STEP",
+        "FreeCAD"
+      ],
+      "files": [
+        {
+          "path": "Mods/Anti-Rub Y-Carriages/anti_rub.FCStd",
+          "format": "FreeCAD"
+        },
+        {
+          "path": "Mods/Anti-Rub Y-Carriages/anti_rub.step",
+          "format": "STEP"
+        }
+      ],
+      "details": {
+        "category": "Motion",
+        "fit": "Addresses belts rubbing at the Y carriages.",
+        "caution": "The author expects this mod to need print supports.",
+        "keywords": [
+          "belt rub",
+          "belt rubbing"
+        ],
+        "tasks": [
+          "belt"
+        ]
+      }
     },
     {
       "id": "attachable-spool-holder",
       "name": "Attachable Spool Holder",
-      "author": null,
-      "summary": "Author:** Spitedriven Links:** Github@owenwvaughn Version:** _No response",
+      "author": "Spitedriven",
+      "summary": "This is a spool holder for the Magpie, printable and attachable to the frame.",
       "path": "Mods/Attachable Spool Holder",
       "readme": "Mods/Attachable Spool Holder/README.md",
       "images": [
@@ -52,46 +139,116 @@
         "https://github.com/user-attachments/assets/380dbfb8-0e84-4507-970a-c7d0228ee63a",
         "https://github.com/user-attachments/assets/e6f63d98-ca4c-404a-ae47-a910f970dbb3"
       ],
-      "last_modified": "2026-12-10"
+      "last_modified": "2026-12-09",
+      "formats": [
+        "STEP"
+      ],
+      "files": [
+        {
+          "path": "Mods/Attachable Spool Holder/spool_holder-Spool_holder.step",
+          "format": "STEP"
+        }
+      ],
+      "details": {
+        "category": "Accessories",
+        "fit": "Attachable spool holder for the Magpie."
+      }
     },
     {
       "id": "bl-touch-mount",
       "name": "BL Touch Mount",
-      "author": "https://github.com/rowokii",
+      "author": "rowokii",
       "summary": "Simple mount bracket to attach BL Touch to the back of the Magpie's Tool head.",
       "path": "Mods/BL Touch Mount",
       "readme": "Mods/BL Touch Mount/readme.md",
       "images": [
-        "https://media.githubusercontent.com/media/magpie-printer/magpie/main/Mods/BL%20Touch%20Mount/images/BL_TouchMount.jpg",
-        "https://media.githubusercontent.com/media/magpie-printer/magpie/main/Mods/BL%20Touch%20Mount/images/BL_TouchMount_Top.jpg",
-        "https://media.githubusercontent.com/media/magpie-printer/magpie/main/Mods/BL%20Touch%20Mount/images/BL_TouchMount_plate.jpg"
+        "Mods/BL Touch Mount/images/BL_TouchMount.jpg",
+        "Mods/BL Touch Mount/images/BL_TouchMount_Top.jpg",
+        "Mods/BL Touch Mount/images/BL_TouchMount_plate.jpg"
       ],
-      "last_modified": "2026-12-10"
+      "last_modified": "2026-05-11",
+      "formats": [
+        "STEP"
+      ],
+      "files": [
+        {
+          "path": "Mods/BL Touch Mount/BLTouch_Mount.step",
+          "format": "STEP"
+        }
+      ],
+      "details": {
+        "category": "Toolhead",
+        "fit": "Mounts a BLTouch to the back of the Magpie toolhead.",
+        "keywords": [
+          "bltouch",
+          "bl touch",
+          "probe"
+        ]
+      }
     },
     {
       "id": "bondtech-lgx-lite-v2-extruder-mod",
       "name": "Bondtech LGX v2 Extruder Mod",
-      "author": "[https://github.com/owenwvaughn](https://github.com/owenwvaughn)",
+      "author": "owenwvaughn",
       "summary": "This mod allows you to use the Bondtech LGX v2 Extruder on the Magpie.",
       "path": "Mods/Bondtech LGX Lite v2 Extruder Mod",
       "readme": "Mods/Bondtech LGX Lite v2 Extruder Mod/README.md",
       "images": [
-        "https://media.githubusercontent.com/media/magpie-printer/magpie/main/Mods/Bondtech%20LGX%20Lite%20v2%20Extruder%20Mod/images/A_thumbnail.jpg",
-        "https://media.githubusercontent.com/media/magpie-printer/magpie/main/Mods/Bondtech%20LGX%20Lite%20v2%20Extruder%20Mod/images/b_photo.jpg"
+        "Mods/Bondtech LGX Lite v2 Extruder Mod/images/A_thumbnail.jpg",
+        "Mods/Bondtech LGX Lite v2 Extruder Mod/images/b_photo.jpg"
       ],
-      "last_modified": "2026-12-10"
+      "last_modified": "2026-12-01",
+      "formats": [
+        "STEP",
+        "FreeCAD"
+      ],
+      "files": [
+        {
+          "path": "Mods/Bondtech LGX Lite v2 Extruder Mod/Bondtech LGX v2 Extruder Mod.FCStd",
+          "format": "FreeCAD"
+        },
+        {
+          "path": "Mods/Bondtech LGX Lite v2 Extruder Mod/Bondtech LGX v2 Extruder Mod.step",
+          "format": "STEP"
+        },
+        {
+          "path": "Mods/Bondtech LGX Lite v2 Extruder Mod/LGXlite umbilical guide.step",
+          "format": "STEP"
+        }
+      ],
+      "details": {
+        "category": "Toolhead",
+        "fit": "Fits a Bondtech LGX Lite v2. Two bolts attach it to the belt connector, and three attach the connector to the carriage.",
+        "hardware": "5 M3\u00d712 bolts and 11 M3 nuts for the build, plus 3 more M3\u00d712 bolts for the optional umbilical guide.",
+        "keywords": [
+          "lgx lite"
+        ]
+      }
     },
     {
       "id": "bowden-tube-holder",
       "name": "Clip On Reverse Bowden Tube Holder",
-      "author": "**flymolo92**",
+      "author": "flymolo92",
       "summary": "This mod lets you clip one end of your bowden tube to the sides of the Magpie top frame. Designed to friction fit with a standard PTFE tube. Useful for open frame Magpie printers.",
       "path": "Mods/Bowden Tube Holder",
       "readme": "Mods/Bowden Tube Holder/readme.md",
       "images": [
-        "https://media.githubusercontent.com/media/magpie-printer/magpie/main/Mods/Bowden%20Tube%20Holder/images/a_thumbnail.jpeg"
+        "Mods/Bowden Tube Holder/images/a_thumbnail.jpeg"
       ],
-      "last_modified": "2026-12-10"
+      "last_modified": "2026-05-11",
+      "formats": [
+        "STEP"
+      ],
+      "files": [
+        {
+          "path": "Mods/Bowden Tube Holder/Reverse_bowden_holder.step",
+          "format": "STEP"
+        }
+      ],
+      "details": {
+        "category": "Accessories",
+        "fit": "Clips standard PTFE tubing to the top of an open Magpie frame."
+      }
     },
     {
       "id": "extrusion-mounted-electronics",
@@ -105,101 +262,125 @@
         "https://github.com/user-attachments/assets/f00f844b-5f9f-4ff7-90d9-1b8c786dc294",
         "https://github.com/user-attachments/assets/fdad3f4e-5fbb-4703-913e-232714ca797a"
       ],
-      "last_modified": "2026-12-10"
+      "last_modified": "2026-05-11",
+      "formats": [
+        "STEP"
+      ],
+      "files": [
+        {
+          "path": "Mods/Extrusion Mounted Electronics/BTT e3 SKR mini_mount.step",
+          "format": "STEP"
+        },
+        {
+          "path": "Mods/Extrusion Mounted Electronics/raspberry_pi_5_mount.step",
+          "format": "STEP"
+        },
+        {
+          "path": "Mods/Extrusion Mounted Electronics/u2c mount.step",
+          "format": "STEP"
+        }
+      ],
+      "details": {
+        "category": "Electronics",
+        "fit": "Mounts electronics on the rear extrusion without a laser-cut acrylic electronics panel."
+      }
     },
     {
       "id": "independent-z-motors",
       "name": "Independent Z-Motor Mod",
-      "author": "**SpiteDriven**",
+      "author": "SpiteDriven",
       "summary": "This mod allows users to use independent Nema 17 stepper motors to control Z-movement, and therefore allows for Z-tilt like a Voron Trident.",
       "path": "Mods/Independent Z-Motors",
       "readme": "Mods/Independent Z-Motors/readme.md",
       "images": [
-        "https://media.githubusercontent.com/media/magpie-printer/magpie/main/Mods/Independent%20Z-Motors/images/thumbnail.png",
-        "https://media.githubusercontent.com/media/magpie-printer/magpie/main/Mods/Independent%20Z-Motors/images/Diagram.png",
-        "https://media.githubusercontent.com/media/magpie-printer/magpie/main/Mods/Independent%20Z-Motors/images/Photograph.png",
-        "https://media.githubusercontent.com/media/magpie-printer/magpie/main/Mods/Independent%20Z-Motors/images/Bottom_diagram.png"
+        "Mods/Independent Z-Motors/images/thumbnail.png",
+        "Mods/Independent Z-Motors/images/Diagram.png",
+        "Mods/Independent Z-Motors/images/Photograph.png",
+        "Mods/Independent Z-Motors/images/Bottom_diagram.png"
       ],
-      "last_modified": "2026-12-10"
+      "last_modified": "2026-12-01",
+      "formats": [
+        "STEP",
+        "STL",
+        "FreeCAD",
+        "DXF"
+      ],
+      "files": [
+        {
+          "path": "Mods/Independent Z-Motors/Acrylic_Bottom_panel.dxf",
+          "format": "DXF"
+        },
+        {
+          "path": "Mods/Independent Z-Motors/CAD Assemblies/Assembly.FCStd",
+          "format": "FreeCAD"
+        },
+        {
+          "path": "Mods/Independent Z-Motors/CAD Assemblies/Assembly.step",
+          "format": "STEP"
+        },
+        {
+          "path": "Mods/Independent Z-Motors/Left Z Motor Mount.step",
+          "format": "STEP"
+        },
+        {
+          "path": "Mods/Independent Z-Motors/Plated Parts.stl",
+          "format": "STL"
+        },
+        {
+          "path": "Mods/Independent Z-Motors/Right Z Motor Mount.step",
+          "format": "STEP"
+        }
+      ],
+      "details": {
+        "category": "Z axis",
+        "fit": "Three independent Z motors for Z tilt.",
+        "hardware": "3 motors with integrated 400 mm lead screws, 8 M3\u00d714 screws, and the independent-motor acrylic bottom panel.",
+        "caution": "Keep the Z rods for structure. The author excludes the linear bearings and clamps.",
+        "tasks": [
+          "z"
+        ]
+      }
     },
     {
       "id": "led-light-bar",
       "name": "LED Light Bar, light bar brackets and USB Camera bracket",
-      "author": "https://github.com/rowokii",
+      "author": "rowokii",
       "summary": "I mostly use my printers remotely.  Having extra lights so I can see the printer with my web cam is nice.",
       "path": "Mods/LED Light Bar",
       "readme": "Mods/LED Light Bar/readme.md",
       "images": [
-        "https://media.githubusercontent.com/media/magpie-printer/magpie/main/Mods/LED%20Light%20Bar/image/LED%20Bar.jpg"
+        "Mods/LED Light Bar/image/LED Bar.jpg"
       ],
-      "last_modified": "2026-12-10"
-    },
-    {
-      "id": "mini-12864-mount",
-      "name": "Mini 12864 Mounting bracket",
-      "author": "https://github.com/rowokii",
-      "summary": "A simple mounting bracket for mounting a [MINI 12864 LCD Display Housing for 2020 V-slot](https://www.printables.com/model/56150-mini-12864-lcd-display-housing-for-2020-v-slot) to the Magpie bottom front connector block.  M3x35 bolts are replaced with longer (M3x40 or 45) to bolt the bracket as shown.",
-      "path": "Mods/Mini 12864 Mount",
-      "readme": "Mods/Mini 12864 Mount/README.md",
-      "images": [
-        "https://media.githubusercontent.com/media/magpie-printer/magpie/main/Mods/Mini%2012864%20Mount/images/Mini%2012864%20mounted%20on%20Magpie.jpg",
-        "https://media.githubusercontent.com/media/magpie-printer/magpie/main/Mods/Mini%2012864%20Mount/images/Mini%2012864%20Mount.jpg"
+      "last_modified": "2026-05-11",
+      "formats": [
+        "STEP"
       ],
-      "last_modified": "2026-12-10"
-    },
-    {
-      "id": "sherpa-mini-v2-extruder-mod",
-      "name": "Magpie Toolhead \u2013 Sherpa Mini V2 Compatible Mod",
-      "author": "**SpiteDriven**",
-      "summary": "Lets you use a sherpa mini v2 with your Magpie",
-      "path": "Mods/Sherpa Mini v2 Extruder Mod",
-      "readme": "Mods/Sherpa Mini v2 Extruder Mod/Readme.md",
-      "images": [
-        "https://media.githubusercontent.com/media/magpie-printer/magpie/main/Mods/Sherpa%20Mini%20v2%20Extruder%20Mod/sherpa_mod_pic1.png",
-        "https://media.githubusercontent.com/media/magpie-printer/magpie/main/Mods/Sherpa%20Mini%20v2%20Extruder%20Mod/sherpa_mod_pic2.png"
+      "files": [
+        {
+          "path": "Mods/LED Light Bar/Cam_Mount.step",
+          "format": "STEP"
+        },
+        {
+          "path": "Mods/LED Light Bar/led_bracket_bar.step",
+          "format": "STEP"
+        },
+        {
+          "path": "Mods/LED Light Bar/led_bracket_left_short.step",
+          "format": "STEP"
+        },
+        {
+          "path": "Mods/LED Light Bar/led_bracket_right_long.step",
+          "format": "STEP"
+        },
+        {
+          "path": "Mods/LED Light Bar/light_bar_short.step",
+          "format": "STEP"
+        }
       ],
-      "last_modified": "2026-12-10"
-    },
-    {
-      "id": "xy-end-stop",
-      "name": "X/Y Endstop Switches",
-      "author": "https://github.com/rowokii",
-      "summary": "Default for Magpie is to use sensorless homing.  Since my controller board had the older step drivers that does not support sensorless homing, I added limit switches for X/Y endstops.  Any micro switches that has mounting holes 6.5mm apart should work fine.",
-      "path": "Mods/XY_End Stop",
-      "readme": "Mods/XY_End Stop/README.md",
-      "images": [
-        "https://media.githubusercontent.com/media/magpie-printer/magpie/main/Mods/XY_End%20Stop/images/X_limit_switch_bumper.jpg",
-        "https://media.githubusercontent.com/media/magpie-printer/magpie/main/Mods/XY_End%20Stop/images/Y_limit_switch.jpg"
-      ],
-      "last_modified": "2026-12-10"
-    },
-    {
-      "id": "z-tensioner-pulley-cover",
-      "name": "Z Tensioner Pulley Cover",
-      "author": "[Neil Kownacki](https://codeberg.org/neiltronix)",
-      "summary": "My Z tensioner pulley started to lift up out of its track when the belt was tensioned, so I designed this cover.  It screws into the stock bottom middle frame piece and the tensioner extension.",
-      "path": "Mods/Z Tensioner Pulley Cover",
-      "readme": "Mods/Z Tensioner Pulley Cover/README.md",
-      "images": [
-        "https://media.githubusercontent.com/media/magpie-printer/magpie/main/Mods/Z%20Tensioner%20Pulley%20Cover/images/z_tensioner_pulley_cover.png"
-      ],
-      "last_modified": "2026-12-10"
-    },
-    {
-      "id": "z-axis-lead-screw-mod",
-      "name": "Z Axis - Lead Screw Mod",
-      "author": "https://github.com/rowokii",
-      "summary": "Magpie BOM calls for NEMA 17 stepper motor with a 400mm lead screw integrated into it.",
-      "path": "Mods/Z-Axis Lead Screw Mod",
-      "readme": "Mods/Z-Axis Lead Screw Mod/README.md",
-      "images": [
-        "https://media.githubusercontent.com/media/magpie-printer/magpie/main/Mods/Z-Axis%20Lead%20Screw%20Mod/images/z-axis_mod_top.jpg",
-        "https://media.githubusercontent.com/media/magpie-printer/magpie/main/Mods/Z-Axis%20Lead%20Screw%20Mod/images/printed_parts.jpg",
-        "https://github.com/magpie-printer/magpie/raw/main/Mods/Z-Axis%20Lead%20Screw%20Mod/images/Rear_Bottom_Back.jpg",
-        "https://github.com/magpie-printer/magpie/raw/main/Mods/Z-Axis%20Lead%20Screw%20Mod/images/top_assembly.jpg",
-        "https://github.com/magpie-printer/magpie/raw/main/Mods/Z-Axis%20Lead%20Screw%20Mod/images/bottom_assembly.jpg"
-      ],
-      "last_modified": "2026-12-10"
+      "details": {
+        "category": "Electronics",
+        "fit": "Adds illumination and a camera bracket for remote monitoring."
+      }
     },
     {
       "id": "magpie-mod-z-axis",
@@ -209,7 +390,7 @@
       "path": "Mods/magpie-mod-z-axis",
       "readme": "Mods/magpie-mod-z-axis/README.md",
       "images": [
-        "https://media.githubusercontent.com/media/magpie-printer/magpie/main/Mods/magpie-mod-z-axis/images/assembled.jpg",
+        "Mods/magpie-mod-z-axis/images/assembled.jpg",
         "Mods/magpie-mod-z-axis/images/step1.jpg",
         "Mods/magpie-mod-z-axis/images/step2.jpg",
         "Mods/magpie-mod-z-axis/images/step3.jpg",
@@ -218,7 +399,232 @@
         "Mods/magpie-mod-z-axis/images/step6.jpg",
         "Mods/magpie-mod-z-axis/images/rear.jpg"
       ],
-      "last_modified": "2026-12-10"
+      "last_modified": "2026-12-01",
+      "formats": [
+        "STEP",
+        "STL",
+        "FreeCAD"
+      ],
+      "files": [
+        {
+          "path": "Mods/magpie-mod-z-axis/CAD/25mm motor spacer.FCStd",
+          "format": "FreeCAD"
+        },
+        {
+          "path": "Mods/magpie-mod-z-axis/CAD/motor_spacer_25mm.step",
+          "format": "STEP"
+        },
+        {
+          "path": "Mods/magpie-mod-z-axis/CAD/Z-axis_mod-Coupling_box.step",
+          "format": "STEP"
+        },
+        {
+          "path": "Mods/magpie-mod-z-axis/CAD/zcorner.step",
+          "format": "STEP"
+        },
+        {
+          "path": "Mods/magpie-mod-z-axis/STL/2x_spacer_bottom.stl",
+          "format": "STL"
+        },
+        {
+          "path": "Mods/magpie-mod-z-axis/STL/2x_spacer_top.stl",
+          "format": "STL"
+        },
+        {
+          "path": "Mods/magpie-mod-z-axis/STL/motor_spacer_25mm.stl",
+          "format": "STL"
+        },
+        {
+          "path": "Mods/magpie-mod-z-axis/STL/Z-axis_mod-Coupling_box.stl",
+          "format": "STL"
+        },
+        {
+          "path": "Mods/magpie-mod-z-axis/STL/zcorner_L.stl",
+          "format": "STL"
+        },
+        {
+          "path": "Mods/magpie-mod-z-axis/STL/zcorner_R.stl",
+          "format": "STL"
+        }
+      ],
+      "details": {
+        "category": "Z axis",
+        "fit": "Single Ender 3 motor with reused lead screws and coupler.",
+        "hardware": "6 \u00d7 608 bearings, 4 M3\u00d745 mm bolts, and a 5 \u00d7 8 mm coupler from the donor printer.",
+        "caution": "Keeps the belt path. The author reports about 5\u20138 mm less Z travel.",
+        "tasks": [
+          "ender",
+          "z"
+        ]
+      }
+    },
+    {
+      "id": "mini-12864-mount",
+      "name": "Mini 12864 Mounting bracket",
+      "author": "rowokii",
+      "summary": "A simple mounting bracket for mounting a MINI 12864 LCD Display Housing for 2020 V-slot to the Magpie bottom front connector block.  M3x35 bolts are replaced with longer (M3x40 or 45) to bolt the bracket as shown.",
+      "path": "Mods/Mini 12864 Mount",
+      "readme": "Mods/Mini 12864 Mount/README.md",
+      "images": [
+        "Mods/Mini 12864 Mount/images/Mini 12864 mounted on Magpie.jpg",
+        "Mods/Mini 12864 Mount/images/Mini 12864 Mount.jpg"
+      ],
+      "last_modified": "2026-05-11",
+      "formats": [
+        "STEP"
+      ],
+      "files": [
+        {
+          "path": "Mods/Mini 12864 Mount/Mini12864_Mount.step",
+          "format": "STEP"
+        }
+      ],
+      "details": {
+        "category": "Electronics",
+        "fit": "Uses the linked MINI 12864 LCD housing and longer M3 fasteners.",
+        "keywords": [
+          "screen",
+          "display"
+        ]
+      }
+    },
+    {
+      "id": "sherpa-mini-v2-extruder-mod",
+      "name": "Magpie Toolhead \u2013 Sherpa Mini V2 Compatible Mod",
+      "author": "SpiteDriven",
+      "summary": "Lets you use a sherpa mini v2 with your Magpie",
+      "path": "Mods/Sherpa Mini v2 Extruder Mod",
+      "readme": "Mods/Sherpa Mini v2 Extruder Mod/Readme.md",
+      "images": [
+        "Mods/Sherpa Mini v2 Extruder Mod/sherpa_mod_pic1.png",
+        "Mods/Sherpa Mini v2 Extruder Mod/sherpa_mod_pic2.png"
+      ],
+      "last_modified": "2026-12-09",
+      "formats": [
+        "STEP",
+        "STL",
+        "FreeCAD"
+      ],
+      "files": [
+        {
+          "path": "Mods/Sherpa Mini v2 Extruder Mod/Magpie_Toolhead_rev_1_sherpa_mini_mod.FCStd",
+          "format": "FreeCAD"
+        },
+        {
+          "path": "Mods/Sherpa Mini v2 Extruder Mod/Magpie_Toolhead_rev_1_sherpa_mini_mod.step",
+          "format": "STEP"
+        },
+        {
+          "path": "Mods/Sherpa Mini v2 Extruder Mod/sherpa_toolhead_mod_PLATED.stl",
+          "format": "STL"
+        }
+      ],
+      "details": {
+        "category": "Toolhead",
+        "fit": "Adapts the toolhead for a Sherpa Mini v2 extruder.",
+        "hardware": "2 M3\u00d720 bolts and 2 M3 hex nuts.",
+        "caution": "The author\u2019s text guide specifies a Revision 1 toolhead.",
+        "fit_source": "Mods/Sherpa Mini v2 Extruder Mod/Readme.txt"
+      }
+    },
+    {
+      "id": "xy-end-stop",
+      "name": "X/Y Endstop Switches",
+      "author": "rowokii",
+      "summary": "Default for Magpie is to use sensorless homing.  Since my controller board had the older step drivers that does not support sensorless homing, I added limit switches for X/Y endstops.  Any micro switches that has mounting holes 6.5mm apart should work fine.",
+      "path": "Mods/XY_End Stop",
+      "readme": "Mods/XY_End Stop/README.md",
+      "images": [
+        "Mods/XY_End Stop/images/X_limit_switch_bumper.jpg",
+        "Mods/XY_End Stop/images/Y_limit_switch.jpg"
+      ],
+      "last_modified": "2026-05-11",
+      "formats": [
+        "STEP"
+      ],
+      "files": [
+        {
+          "path": "Mods/XY_End Stop/Back_Rod_Holder_wEndSwitch.step",
+          "format": "STEP"
+        },
+        {
+          "path": "Mods/XY_End Stop/xy_endstop_bumper.step",
+          "format": "STEP"
+        }
+      ],
+      "details": {
+        "category": "Motion",
+        "fit": "Adds physical X/Y endstops for controllers without sensorless homing."
+      }
+    },
+    {
+      "id": "z-tensioner-pulley-cover",
+      "name": "Z Tensioner Pulley Cover",
+      "author": "Neil Kownacki",
+      "summary": "My Z tensioner pulley started to lift up out of its track when the belt was tensioned, so I designed this cover.  It screws into the stock bottom middle frame piece and the tensioner extension.",
+      "path": "Mods/Z Tensioner Pulley Cover",
+      "readme": "Mods/Z Tensioner Pulley Cover/README.md",
+      "images": [
+        "Mods/Z Tensioner Pulley Cover/images/z_tensioner_pulley_cover.png"
+      ],
+      "last_modified": "2026-10-18",
+      "formats": [
+        "STEP"
+      ],
+      "files": [
+        {
+          "path": "Mods/Z Tensioner Pulley Cover/z_tensioner_pulley_cover.step",
+          "format": "STEP"
+        }
+      ],
+      "details": {
+        "category": "Z axis",
+        "fit": "Captures the Z tensioner pulley if it lifts out of the track.",
+        "hardware": "2 M3\u00d740 bolts and 1 M3\u00d78 bolt.",
+        "caution": "Installation requires drilling a hole in the tensioner extension for the M3\u00d78 bolt."
+      }
+    },
+    {
+      "id": "z-axis-lead-screw-mod",
+      "name": "Z Axis - Lead Screw Mod",
+      "author": "rowokii",
+      "summary": "Magpie BOM calls for NEMA 17 stepper motor with a 400mm lead screw integrated into it.",
+      "path": "Mods/Z-Axis Lead Screw Mod",
+      "readme": "Mods/Z-Axis Lead Screw Mod/README.md",
+      "images": [
+        "Mods/Z-Axis Lead Screw Mod/images/z-axis_mod_top.jpg",
+        "Mods/Z-Axis Lead Screw Mod/images/printed_parts.jpg",
+        "Mods/Z-Axis Lead Screw Mod/images/Rear_Bottom_Back.jpg",
+        "Mods/Z-Axis Lead Screw Mod/images/top_assembly.jpg",
+        "Mods/Z-Axis Lead Screw Mod/images/bottom_assembly.jpg"
+      ],
+      "last_modified": "2026-05-11",
+      "formats": [
+        "STEP"
+      ],
+      "files": [
+        {
+          "path": "Mods/Z-Axis Lead Screw Mod/Z-axis_mod-Coupling_box.step",
+          "format": "STEP"
+        },
+        {
+          "path": "Mods/Z-Axis Lead Screw Mod/Z-axis_mod-Motor_Mount.step",
+          "format": "STEP"
+        },
+        {
+          "path": "Mods/Z-Axis Lead Screw Mod/Z-axis_mod-Spacer.step",
+          "format": "STEP"
+        }
+      ],
+      "details": {
+        "category": "Z axis",
+        "fit": "Single NEMA 17 motor coupled to a separate 8 mm lead screw by a short belt.",
+        "hardware": "2 \u00d7 608 bearings, a 160 mm GT2 loop, 20-tooth pulleys with 5 mm and 8 mm bores, and M3 fasteners.",
+        "caution": "Keeps the stock 1 m Z belt. The upper bearing relies on friction and belt tension.",
+        "tasks": [
+          "z"
+        ]
+      }
     }
   ]
 }

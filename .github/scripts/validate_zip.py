@@ -17,8 +17,9 @@ MAX_FILES = 200                           # cap file count
 MAX_SINGLE_FILE_BYTES = 25 * 1024 * 1024  # 25MB per file uncompressed
 MAX_TOTAL_UNCOMPRESSED = 200 * 1024 * 1024  # 200MB total uncompressed
 
-ALLOWED_EXTENSIONS = {
-   ".FCstd", ".step", ".stl", ".3mf", ".obj",
+STEP_EXTENSIONS = {".step", ".stp"}
+ALLOWED_EXTENSIONS = STEP_EXTENSIONS | {
+    ".fcstd", ".stl", ".3mf", ".obj", ".dxf",
     ".png", ".jpg", ".jpeg", ".webp",
     ".txt", ".md",
     ".json", ".yaml", ".yml",
@@ -57,7 +58,7 @@ def download(url: str) -> bytes:
     req = Request(url)
     req.add_header("User-Agent", "magpie-mod-validator")
     with urlopen(req) as resp:
-        data = resp.read()
+        data = resp.read(MAX_ZIP_BYTES + 1)
     if len(data) > MAX_ZIP_BYTES:
         raise RuntimeError(f"Zip too large: {len(data)} bytes > {MAX_ZIP_BYTES}")
     return data
@@ -78,12 +79,13 @@ def validate_zip(zf: zipfile.ZipFile) -> None:
         raise RuntimeError(f"Too many files in zip: {len(file_infos)} > {MAX_FILES}")
 
     total_uncompressed = 0
+    has_step = False
 
     for info in infos:
         name = info.filename
 
         # Basic path safety
-        if name.startswith("/") or name.startswith("\\"):
+        if name.startswith("/") or name.startswith("\\") or re.match(r"^[A-Za-z]:", name):
             raise RuntimeError(f"Unsafe absolute path: {name}")
         if ".." in name.split("/"):
             raise RuntimeError(f"Unsafe parent path traversal: {name}")
@@ -106,6 +108,8 @@ def validate_zip(zf: zipfile.ZipFile) -> None:
 
         if ext not in ALLOWED_EXTENSIONS:
             raise RuntimeError(f"Disallowed file type: {name} (ext={ext or 'none'})")
+        if ext in STEP_EXTENSIONS and info.file_size:
+            has_step = True
 
         # Size checks (uncompressed)
         if info.file_size > MAX_SINGLE_FILE_BYTES:
@@ -113,6 +117,8 @@ def validate_zip(zf: zipfile.ZipFile) -> None:
         total_uncompressed += info.file_size
         if total_uncompressed > MAX_TOTAL_UNCOMPRESSED:
             raise RuntimeError(f"Total uncompressed size too large: {total_uncompressed} bytes")
+    if not has_step:
+        raise RuntimeError("Include at least one non-empty STEP (.step or .stp) file in the ZIP.")
 
 
 def main() -> int:

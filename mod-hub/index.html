@@ -1,59 +1,125 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Magpie Mod Hub</title>
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body data-github-repo="magpie-printer/magpie" data-github-branch="main">
-  <header class="site-header">
-    <div class="header-content">
-      <div>
-        <p class="eyebrow">Community Showcase</p>
-        <h1>Magpie Mod Hub</h1>
-        <p class="lede">
-          Discover community-built upgrades for the Magpie CoreXY printer. Every card links to the source files inside
-          this repository so you can learn, remix, and contribute improvements.
-        </p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Magpie Mod Hub</title>
+    <link rel="icon" href="magpie-logo.webp" type="image/webp" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-github-repo="magpie-printer/magpie" data-github-branch="main">
+    <main>
+      <a class="skip" href="#mods">Skip to mods</a>
+      <header>
+        <h1 class="brand">
+          <span class="brand-mark" aria-hidden="true"
+            ><img src="magpie-logo.webp" alt=""
+          /></span>
+          Magpie Mod Hub
+        </h1>
+        <a
+          href="https://github.com/magpie-printer/magpie/issues/new?template=mod_submission.yml"
+          id="submit"
+          >Submit a mod</a
+        >
+      </header>
+      <div class="wrap">
+        <div class="search">
+          <label>
+            <span>Search Magpie mods</span>
+            <input
+              type="search"
+              id="query"
+              placeholder="Try BLTouch or LGX Lite"
+              disabled
+            />
+          </label>
+          <label>
+            <span>Subsystem</span>
+            <select id="system" disabled>
+              <option value="">All mods</option>
+            </select>
+          </label>
+        </div>
+        <div class="actions" role="group" aria-label="Common builds">
+          <button type="button" data-task="ender" disabled>
+            Ender 3 reuse
+          </button>
+          <button type="button" data-task="belt" disabled>Fix belt rub</button>
+          <button type="button" data-task="z" disabled>Compare Z-axis</button>
+        </div>
+        <section aria-label="Magpie mods">
+          <button type="button" id="retry" hidden>Retry loading mods</button>
+          <h2 id="comparison" hidden>Z-axis options</h2>
+          <div id="empty" hidden>
+            <h2>No mods match</h2>
+            <p>Try another spelling or remove a filter.</p>
+            <div class="actions">
+              <button type="button" id="clear-query">Clear search</button>
+              <button type="button" id="clear-subsystem">
+                Clear subsystem
+              </button>
+              <button type="button" id="clear-task">Clear preset</button>
+            </div>
+          </div>
+          <ul id="mods" tabindex="-1"></ul>
+          <p id="count" role="status" aria-atomic="true">Loading mods…</p>
+          <button type="button" id="more" hidden>Show more mods</button>
+        </section>
+        <footer>
+          <a href="https://github.com/magpie-printer/magpie" id="repository"
+            >Magpie build files</a
+          >
+          ·
+          <a
+            href="https://github.com/magpie-printer/magpie/blob/main/Mods/README.md"
+            id="contributing"
+            >Submission guide</a
+          >
+        </footer>
       </div>
-      <a class="back-link" id="repo-link" href="https://github.com/magpie-printer/magpie">↩ Back to repo README</a>
-    </div>
-  </header>
-
-  <main class="page-content">
-    <section class="toolbar">
-      <label class="search-field">
-        <span>Search mods</span>
-        <input id="mod-search" type="search" placeholder="Name, author, summary…" />
-      </label>
-      <div class="toolbar-actions">
-        <p id="mod-count" class="mod-count"></p>
-        <a class="button button-tertiary" id="submit-mod" target="_blank" rel="noopener">Submit a mod</a>
-      </div>
-    </section>
-
-    <section id="mod-grid" class="mod-grid" aria-live="polite"></section>
-    <p id="mod-status" class="mod-status" role="status"></p>
-  </main>
-
-  <template id="mod-card-template">
-    <article class="mod-card">
-      <div class="mod-media">
-        <img alt="" loading="lazy" />
-      </div>
-      <div class="mod-body">
-        <p class="mod-meta"></p>
-        <h2></h2>
-        <p class="mod-summary"></p>
-      </div>
-      <div class="mod-actions">
-        <a class="button" target="_blank" rel="noopener">Open README</a>
-        <a class="button button-secondary" target="_blank" rel="noopener">View Folder</a>
-      </div>
-    </article>
-  </template>
-
-  <script type="module" src="mod-hub.js"></script>
-</body>
+      <dialog id="detail" aria-labelledby="detail-title">
+        <header>
+          <h2 id="detail-title"></h2>
+          <button type="button" id="close" autofocus>Close</button>
+        </header>
+        <p id="by"></p>
+        <div id="detail-photo" hidden></div>
+        <p id="summary"></p>
+        <p id="fit"></p>
+        <p id="warning" class="warning"></p>
+        <p id="hardware"></p>
+        <p id="formats"></p>
+        <div class="actions">
+          <a
+            id="instructions"
+            class="button instructions"
+            target="_blank"
+            rel="noopener"
+            >Creator instructions</a
+          >
+          <a id="files" class="button" target="_blank" rel="noopener"
+            >Browse source files</a
+          >
+          <a
+            id="fit-source"
+            class="button"
+            target="_blank"
+            rel="noopener"
+            hidden
+            >Read fitment note</a
+          >
+        </div>
+        <div id="downloads" hidden>
+          <h3>CAD and print files</h3>
+          <ul></ul>
+        </div>
+        <div id="companions" hidden>
+          <h3>Pairs with</h3>
+          <ul></ul>
+        </div>
+      </dialog>
+    </main>
+    <script type="module" src="mod-hub.js"></script>
+  </body>
 </html>
