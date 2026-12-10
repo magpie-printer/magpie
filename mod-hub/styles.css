@@ -322,6 +322,13 @@ footer {
 #mods.compare-grid > li {
   grid-template-columns: minmax(0, 1fr);
 }
+#mods .comparison-photo img {
+  height: clamp(132px, 36vw, 176px);
+  aspect-ratio: auto;
+}
+.comparison-photo:empty {
+  display: none;
+}
 .comparison-facts {
   display: grid;
   gap: 8px;
@@ -345,13 +352,16 @@ footer {
     border-top: 0;
   }
   #mods.compare-grid > li {
-    grid-row: span 5;
+    grid-row: span 6;
     grid-template-rows: subgrid;
     align-items: stretch;
     padding: 12px;
     border: 1px solid var(--edge);
     border-radius: 8px;
     background: var(--panel);
+  }
+  .comparison-photo:empty {
+    display: block;
   }
   .comparison-facts {
     grid-row: span 3;

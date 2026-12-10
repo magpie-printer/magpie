@@ -169,10 +169,12 @@ function comparisonFacts({ fit, hardware, caution }) {
 function modRow(mod, comparing) {
   const { category, fit, caution, hardware } = mod.details ?? {};
   const row = el("li");
-  const photo = comparing
-    ? null
-    : modPhoto(mod, { onError: () => row.classList.add("no-photo") });
-  if (photo) row.append(photo);
+  const photo = modPhoto(mod, { onError: () => row.classList.add("no-photo") });
+  if (comparing) {
+    const preview = el("div", "", "comparison-photo");
+    if (photo) preview.append(photo);
+    row.append(preview);
+  } else if (photo) row.append(photo);
   else row.classList.add("no-photo");
 
   const copy = el("div");
