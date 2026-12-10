@@ -135,10 +135,11 @@
       "path": "Mods/Attachable Spool Holder",
       "readme": "Mods/Attachable Spool Holder/README.md",
       "images": [
+        "Mods/Attachable Spool Holder/spool-holder-cad-preview.webp",
         "https://github.com/user-attachments/assets/380dbfb8-0e84-4507-970a-c7d0228ee63a",
         "https://github.com/user-attachments/assets/e6f63d98-ca4c-404a-ae47-a910f970dbb3"
       ],
-      "last_modified": "2026-02-03",
+      "last_modified": "2026-12-09",
       "formats": [
         "STEP"
       ],
