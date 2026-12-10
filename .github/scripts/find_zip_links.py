@@ -38,20 +38,11 @@ def main() -> int:
         print("ERROR: ISSUE_BODY env var is empty. Provide the issue body text.", file=sys.stderr)
         return 2
 
-    matches = ZIP_RE.findall(body)
-
-    print(f"Found {len(matches)} zip link(s).")
-    for i, url in enumerate(matches, start=1):
-        print(f"{i}. {url}")
-
-    if len(matches) == 0:
-        print("\nERROR: No .zip links found. Attach one .zip to the issue body.", file=sys.stderr)
-        return 3
-
-    if len(matches) > 1:
-        print("\nERROR: More than one .zip link found. Please attach only one.", file=sys.stderr)
-        return 4
-
+    try:
+        print(find_zip_url(body))
+    except RuntimeError as error:
+        print(error, file=sys.stderr)
+        return 1
     return 0
 
 if __name__ == "__main__":

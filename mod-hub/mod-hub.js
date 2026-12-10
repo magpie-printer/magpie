@@ -4,16 +4,10 @@ const repo = "https://github.com/" + githubRepo;
 const initial = new URLSearchParams(location.search);
 const taskButtons = [...document.querySelectorAll("[data-task]")];
 const pageSize = 6;
-const taskMatches = {
-  ender: (mod) => mod.details?.ender3,
-  belt: (mod) => mod.details?.keywords?.includes("belt rubbing"),
-  z: (mod) => mod.details?.z_option,
-};
+const tasks = new Set(taskButtons.map((button) => button.dataset.task));
 
 let mods = [];
-let task = Object.hasOwn(taskMatches, initial.get("task"))
-  ? initial.get("task")
-  : "";
+let task = tasks.has(initial.get("task")) ? initial.get("task") : "";
 let limit = pageSize;
 let detailTrigger;
 
@@ -72,6 +66,7 @@ function showDetails(mod, trigger) {
     category,
     fit,
     caution,
+    hardware,
     companions,
     fit_source: fitSource,
   } = mod.details ?? {};
@@ -81,6 +76,7 @@ function showDetails(mod, trigger) {
   $("summary").textContent = mod.summary ?? "";
   $("fit").textContent = fit ?? "";
   $("warning").textContent = caution ?? "";
+  $("hardware").textContent = hardware ? "Hardware · " + hardware : "";
   $("formats").textContent = mod.formats?.length
     ? "File formats · " + mod.formats.join(", ")
     : "";
@@ -88,6 +84,13 @@ function showDetails(mod, trigger) {
   $("files").href = source("tree", mod.path);
   $("fit-source").hidden = !fitSource;
   if (fitSource) $("fit-source").href = source("blob", fitSource);
+  const preview = $("detail-photo");
+  const image = modPhoto(mod, {
+    large: true,
+    onError: () => (preview.hidden = true),
+  });
+  preview.replaceChildren(...(image ? [image] : []));
+  preview.hidden = !image;
 
   const files = mod.files ?? [];
   $("downloads").hidden = !files.length;
@@ -124,35 +127,51 @@ function showDetails(mod, trigger) {
   $("detail").showModal();
 }
 
-function modPhoto(mod, row) {
+function modPhoto(mod, { large = false, onError }) {
   const original = (mod.images ?? [])[0];
   if (!mod.thumbnail && !original) return null;
   const image = el("img");
-  image.alt = "";
-  image.loading = "lazy";
+  image.alt = large ? "Preview of " + mod.name : "";
+  image.loading = large ? "eager" : "lazy";
   image.decoding = "async";
   image.width = 68;
   image.height = 54;
-  const candidates = [
-    mod.thumbnail,
-    ...(original ? photoUrls(original) : []),
-  ].filter(Boolean);
-  image.src = candidates.shift();
+  const originals = original ? photoUrls(original) : [];
+  const candidates = (
+    large ? [...originals, mod.thumbnail] : [mod.thumbnail, ...originals]
+  ).filter(Boolean);
   image.addEventListener("error", () => {
     if (candidates.length) {
       image.src = candidates.shift();
       return;
     }
+    if (image.isConnected) onError();
     image.remove();
-    row.classList.add("no-photo");
   });
+  image.src = candidates.shift();
   return image;
 }
 
-function modRow(mod) {
-  const { category, fit, caution } = mod.details ?? {};
+function comparisonFacts({ fit, hardware, caution }) {
+  const list = el("dl", "", "comparison-facts");
+  for (const [label, fact] of [
+    ["Drive", fit],
+    ["Hardware", hardware],
+    ["Trade-off", caution],
+  ]) {
+    const group = el("div");
+    group.append(el("dt", label), el("dd", fact));
+    list.append(group);
+  }
+  return list;
+}
+
+function modRow(mod, comparing) {
+  const { category, fit, caution, hardware } = mod.details ?? {};
   const row = el("li");
-  const photo = modPhoto(mod, row);
+  const photo = comparing
+    ? null
+    : modPhoto(mod, { onError: () => row.classList.add("no-photo") });
   if (photo) row.append(photo);
   else row.classList.add("no-photo");
 
@@ -169,27 +188,29 @@ function modRow(mod) {
       "meta",
     ),
   );
-  if (fit || mod.summary) copy.append(el("p", fit || mod.summary));
-  if (caution) copy.append(el("p", caution, "warning"));
+  if (!comparing) {
+    if (fit || mod.summary) copy.append(el("p", fit || mod.summary));
+    if (caution) copy.append(el("p", caution, "warning"));
+  }
 
   const actions = el("div", "", "row-actions");
   const details = el("button", "Parts & files", "button");
   details.type = "button";
-  details.setAttribute("aria-label", "Details for " + mod.name);
+  details.setAttribute("aria-label", "Parts & files for " + mod.name);
   details.addEventListener("click", () => showDetails(mod, details));
   actions.append(modLink(mod), details);
-  row.append(copy, actions);
+  row.append(copy);
+  if (comparing) row.append(comparisonFacts({ fit, hardware, caution }));
+  row.append(actions);
   return row;
 }
 
-function render() {
-  const query = $("query").value.trim();
-  const category = $("system").value;
+function filterMods(query, category) {
   const terms = words(query);
-  const matching = mods.filter((mod) => {
+  return mods.filter((mod) => {
     const info = mod.details ?? {};
     if (
-      (task && !taskMatches[task](mod)) ||
+      (task && !info.tasks?.includes(task)) ||
       (category && category !== info.category)
     )
       return false;
@@ -202,6 +223,7 @@ function render() {
         info.category,
         info.fit,
         info.caution,
+        info.hardware,
         ...(info.keywords ?? []),
       ]
         .filter(Boolean)
@@ -213,22 +235,9 @@ function render() {
       ),
     );
   });
+}
 
-  $("mods").replaceChildren(...matching.slice(0, limit).map(modRow));
-  $("count").textContent =
-    matching.length + (matching.length === 1 ? " mod" : " mods");
-  $("empty").hidden = matching.length > 0;
-  $("clear-query").hidden = !query;
-  $("clear-scope").hidden = !category && !task;
-  $("more").hidden = matching.length <= limit;
-  const comparing = task === "z" && matching.length > 0;
-  $("comparison").hidden = !comparing;
-  $("mods").classList.toggle("compare-grid", comparing && matching.length > 1);
-  if (comparing) $("mods").setAttribute("aria-labelledby", "comparison");
-  else $("mods").removeAttribute("aria-labelledby");
-  for (const button of taskButtons)
-    button.setAttribute("aria-pressed", button.dataset.task === task);
-
+function syncUrl(query, category) {
   const url = new URL(location.href);
   for (const [key, value] of Object.entries({
     q: query,
@@ -239,6 +248,32 @@ function render() {
     else url.searchParams.delete(key);
   }
   history.replaceState(history.state, "", url);
+}
+
+function render() {
+  const query = $("query").value.trim();
+  const category = $("system").value;
+  const matching = filterMods(query, category);
+  const comparing = task === "z" && matching.length > 0;
+
+  $("mods").replaceChildren(
+    ...matching.slice(0, limit).map((mod) => modRow(mod, comparing)),
+  );
+  $("count").textContent =
+    matching.length + (matching.length === 1 ? " mod" : " mods");
+  $("empty").hidden = matching.length > 0;
+  $("clear-query").hidden = !query;
+  $("clear-subsystem").hidden = !category;
+  $("clear-task").hidden = !task;
+  $("more").hidden = matching.length <= limit;
+  $("comparison").hidden = !comparing;
+  $("mods").classList.toggle("compare-grid", comparing);
+  if (comparing) $("mods").setAttribute("aria-labelledby", "comparison");
+  else $("mods").removeAttribute("aria-labelledby");
+  for (const button of taskButtons)
+    button.setAttribute("aria-pressed", button.dataset.task === task);
+
+  syncUrl(query, category);
 }
 
 function resetPage() {
@@ -287,8 +322,6 @@ $("system").addEventListener("change", resetPage);
 for (const button of taskButtons)
   button.addEventListener("click", () => {
     task = task === button.dataset.task ? "" : button.dataset.task;
-    $("system").value = "";
-    $("query").value = "";
     resetPage();
   });
 $("clear-query").addEventListener("click", () => {
@@ -296,11 +329,16 @@ $("clear-query").addEventListener("click", () => {
   resetPage();
   $("query").focus();
 });
-$("clear-scope").addEventListener("click", () => {
-  task = "";
+$("clear-subsystem").addEventListener("click", () => {
   $("system").value = "";
   resetPage();
-  $("mods").focus();
+  $("system").focus();
+});
+$("clear-task").addEventListener("click", () => {
+  const preset = taskButtons.find((button) => button.dataset.task === task);
+  task = "";
+  resetPage();
+  preset?.focus();
 });
 $("more").addEventListener("click", () => {
   const previous = limit;

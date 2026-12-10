@@ -10,7 +10,7 @@ body:
 
         ✅ **Attach your files right here before you click Create**
         - Please attach **one `.zip` file** containing your mod files.
-        - Include at least one `.step` CAD file in the ZIP.
+        - Include at least one STEP (`.step` or `.stp`) CAD file in the ZIP.
         - ✅ The zip may be **flat** (files at the root) or contain folders.
         - 🚫 Do not include executables or scripts — data files only.
         - Drag & drop the `.zip` (your mod) into the **Full description** box below.

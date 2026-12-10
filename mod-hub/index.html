@@ -11,12 +11,12 @@
     <main>
       <a class="skip" href="#mods">Skip to mods</a>
       <header>
-        <div class="brand">
+        <h1 class="brand">
           <span class="brand-mark" aria-hidden="true"
             ><img src="magpie-logo.webp" alt=""
           /></span>
           Magpie Mod Hub
-        </div>
+        </h1>
         <a
           href="https://github.com/magpie-printer/magpie/issues/new?template=mod_submission.yml"
           id="submit"
@@ -24,8 +24,6 @@
         >
       </header>
       <div class="wrap">
-        <h1>Find a Magpie mod</h1>
-        <p class="lead">Community upgrades for the Magpie CoreXY.</p>
         <div class="search">
           <label>
             <span>Search Magpie mods</span>
@@ -51,7 +49,6 @@
           <button type="button" data-task="z" disabled>Compare Z-axis</button>
         </div>
         <section aria-label="Magpie mods">
-          <p id="count" role="status" aria-atomic="true">Loading mods…</p>
           <button type="button" id="retry" hidden>Retry loading mods</button>
           <h2 id="comparison" hidden>Z-axis options</h2>
           <div id="empty" hidden>
@@ -59,10 +56,14 @@
             <p>Try another spelling or remove a filter.</p>
             <div class="actions">
               <button type="button" id="clear-query">Clear search</button>
-              <button type="button" id="clear-scope">Clear filters</button>
+              <button type="button" id="clear-subsystem">
+                Clear subsystem
+              </button>
+              <button type="button" id="clear-task">Clear preset</button>
             </div>
           </div>
           <ul id="mods" tabindex="-1"></ul>
+          <p id="count" role="status" aria-atomic="true">Loading mods…</p>
           <button type="button" id="more" hidden>Show more mods</button>
         </section>
         <footer>
@@ -83,9 +84,11 @@
           <button type="button" id="close" autofocus>Close</button>
         </header>
         <p id="by"></p>
+        <div id="detail-photo" hidden></div>
         <p id="summary"></p>
         <p id="fit"></p>
         <p id="warning" class="warning"></p>
+        <p id="hardware"></p>
         <p id="formats"></p>
         <div class="actions">
           <a

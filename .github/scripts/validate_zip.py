@@ -17,8 +17,9 @@ MAX_FILES = 200                           # cap file count
 MAX_SINGLE_FILE_BYTES = 25 * 1024 * 1024  # 25MB per file uncompressed
 MAX_TOTAL_UNCOMPRESSED = 200 * 1024 * 1024  # 200MB total uncompressed
 
-ALLOWED_EXTENSIONS = {
-    ".fcstd", ".step", ".stl", ".3mf", ".obj", ".dxf",
+STEP_EXTENSIONS = {".step", ".stp"}
+ALLOWED_EXTENSIONS = STEP_EXTENSIONS | {
+    ".fcstd", ".stl", ".3mf", ".obj", ".dxf",
     ".png", ".jpg", ".jpeg", ".webp",
     ".txt", ".md",
     ".json", ".yaml", ".yml",
@@ -107,7 +108,7 @@ def validate_zip(zf: zipfile.ZipFile) -> None:
 
         if ext not in ALLOWED_EXTENSIONS:
             raise RuntimeError(f"Disallowed file type: {name} (ext={ext or 'none'})")
-        if ext == ".step" and info.file_size:
+        if ext in STEP_EXTENSIONS and info.file_size:
             has_step = True
 
         # Size checks (uncompressed)
@@ -117,7 +118,7 @@ def validate_zip(zf: zipfile.ZipFile) -> None:
         if total_uncompressed > MAX_TOTAL_UNCOMPRESSED:
             raise RuntimeError(f"Total uncompressed size too large: {total_uncompressed} bytes")
     if not has_step:
-        raise RuntimeError("Include at least one non-empty .step file in the ZIP.")
+        raise RuntimeError("Include at least one non-empty STEP (.step or .stp) file in the ZIP.")
 
 
 def main() -> int:

@@ -4,13 +4,13 @@ import unittest
 import zipfile
 from pathlib import Path
 
-from build_mod_hub import collect_mods, extract_author, extract_summary, find_readme
+from build_mod_hub import FILE_FORMATS, collect_mods, extract_author, extract_summary, find_readme
 
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / ".github/scripts"))
 from find_zip_links import find_submission_zip
-from validate_zip import validate_zip
+from validate_zip import STEP_EXTENSIONS, validate_zip
 
 
 class CatalogTests(unittest.TestCase):
@@ -31,10 +31,13 @@ class CatalogTests(unittest.TestCase):
                 self.assertEqual(ROOT / mod["readme"], find_readme(directory))
                 self.assertNotRegex(" ".join(filter(None, (mod["author"], mod["summary"]))),
                                     r"\*\*|\]\(|_No response")
-                self.assertTrue(any(path.is_file() and path.suffix.lower() == ".step" and path.stat().st_size
+                self.assertTrue(any(path.is_file() and path.suffix.lower() in STEP_EXTENSIONS and path.stat().st_size
                                     for path in directory.rglob("*")))
                 self.assertTrue(all((ROOT / file["path"]).is_file() for file in mod["files"]))
                 details = mod["details"]
+                self.assertTrue(set(details.get("tasks", ())) <= {"ender", "belt", "z"})
+                if "z" in details.get("tasks", ()):
+                    self.assertTrue(all(details.get(key) for key in ("fit", "hardware", "caution")))
                 self.assertTrue(set(details.get("companions", ())) <= by_id.keys())
                 if details.get("fit_source"):
                     self.assertTrue((ROOT / details["fit_source"]).is_file())
@@ -52,10 +55,13 @@ class SubmissionTests(unittest.TestCase):
             validate_zip(input_zip)
 
     def test_step_freecad_and_dxf_are_accepted(self):
-        self.validate(["parts/Part.STEP", "Editable.FCStd", "Panel.dxf"])
+        self.assertEqual(STEP_EXTENSIONS, {extension for extension, label in FILE_FORMATS.items() if label == "STEP"})
+        for extension in STEP_EXTENSIONS:
+            with self.subTest(extension=extension):
+                self.validate(["parts/Part" + extension.upper(), "Editable.FCStd", "Panel.dxf"])
 
     def test_mesh_only_submission_is_rejected(self):
-        with self.assertRaisesRegex(RuntimeError, "non-empty .step"):
+        with self.assertRaisesRegex(RuntimeError, "non-empty STEP"):
             self.validate(["part.stl"])
 
     def test_body_takes_precedence_and_author_can_attach_in_a_comment(self):

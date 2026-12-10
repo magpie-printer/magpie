@@ -26,10 +26,10 @@
 :root {
   color-scheme: dark;
   --text: #f7f6f0;
-  --dim: #e4d9a4;
+  --dim: #c7c1ae;
   --paper: #101010;
   --panel: #1b1b1b;
-  --edge: rgba(246, 201, 69, 0.25);
+  --edge: #3a3830;
   --control: #92722b;
   --gold: #f6c945;
   --gold-light: #ffd64e;
@@ -67,25 +67,18 @@ header {
   font-weight: 800;
 }
 header a {
+  color: var(--text);
   font-size: 13px;
 }
 main > header {
   padding-inline: max(clamp(12px, 4vw, 30px), calc((100% - 990px) / 2));
-  background:
-    radial-gradient(
-      circle at 20% -10%,
-      rgba(246, 201, 69, 0.35),
-      transparent 45%
-    ),
-    radial-gradient(circle at 90% 0%, rgba(246, 201, 69, 0.2), transparent 35%),
-    #050505;
 }
 .brand {
   display: flex;
   align-items: center;
   gap: 8px;
   font-family: var(--heading-font);
-  color: var(--gold);
+  color: var(--text);
 }
 .brand-mark {
   flex: none;
@@ -97,13 +90,12 @@ main > header {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 0 0.65px var(--gold))
-    drop-shadow(0 0 0.65px var(--gold));
+  filter: drop-shadow(0 0.5px 0 var(--dim)) drop-shadow(0 -0.5px 0 var(--dim));
 }
 .wrap {
   max-width: 1050px;
   margin: auto;
-  padding: clamp(12px, 4vw, 30px);
+  padding: 14px clamp(12px, 4vw, 30px) 24px;
 }
 h1,
 h2,
@@ -118,9 +110,8 @@ h3 {
   font-weight: 800;
 }
 h1 {
-  font-size: clamp(28px, 5vw, 45px);
+  font-size: clamp(16px, 3vw, 20px);
   line-height: 1.06;
-  letter-spacing: -0.045em;
 }
 h2 {
   font-size: 18px;
@@ -128,10 +119,6 @@ h2 {
 h3 {
   font-size: 16px;
   line-height: 1.2;
-}
-p.lead {
-  color: var(--dim);
-  margin: 5px 0 12px;
 }
 .search {
   display: grid;
@@ -205,7 +192,7 @@ button,
 .instructions:hover {
   color: var(--button-text);
   border-color: var(--gold);
-  background: linear-gradient(120deg, var(--gold), var(--gold-light));
+  background: var(--gold);
 }
 .instructions:hover {
   text-decoration-thickness: 2px;
@@ -313,11 +300,11 @@ footer {
   .search select {
     width: 100%;
   }
-  [aria-label="Common builds"] button {
+  button[data-task] {
     padding-inline: 8px;
   }
   #mods > li {
-    grid-template-columns: 54px minmax(0, 1fr);
+    grid-template-columns: 60px minmax(0, 1fr);
     gap: 5px 8px;
   }
   #mods > li.no-photo {
@@ -332,27 +319,43 @@ footer {
   }
 }
 
+#mods.compare-grid > li {
+  grid-template-columns: minmax(0, 1fr);
+}
+.comparison-facts {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+.comparison-facts dt {
+  color: var(--dim);
+  font-size: 13px;
+  font-weight: 750;
+}
+.comparison-facts dd {
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+
 @media (min-width: 760px) {
   #mods.compare-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 10px;
     border-top: 0;
   }
   #mods.compare-grid > li {
-    display: flex;
-    flex-direction: column;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
     align-items: stretch;
     padding: 12px;
     border: 1px solid var(--edge);
     border-radius: 8px;
     background: var(--panel);
   }
-  #mods.compare-grid > li img {
-    aspect-ratio: 16 / 7;
-  }
-  #mods.compare-grid > li .row-actions {
-    margin-top: auto;
+  .comparison-facts {
+    grid-row: span 3;
+    grid-template-rows: subgrid;
   }
 }
 
@@ -375,6 +378,15 @@ footer {
 }
 #detail > p:empty {
   display: none;
+}
+#detail-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 260px;
+  object-fit: contain;
+  background: #0e0e0e;
+  border-radius: 6px;
 }
 #mods h3 {
   overflow-wrap: anywhere;

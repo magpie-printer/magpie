@@ -31,17 +31,17 @@ def print_tree(root: Path) -> None:
             print(f"[file] {rel} ({p.stat().st_size} bytes)")
 
 def main() -> int:
-    body = os.environ.get("ISSUE_BODY", "")
+    zip_source = os.environ.get("ZIP_URL") or os.environ.get("ISSUE_BODY", "")
     token = os.environ.get("GITHUB_TOKEN", "")
-    if not body.strip():
-        print("ERROR: ISSUE_BODY is empty", file=sys.stderr)
+    if not zip_source.strip():
+        print("ERROR: Set ZIP_URL or provide ISSUE_BODY", file=sys.stderr)
         return 2
     if not token.strip():
         print("ERROR: GITHUB_TOKEN is empty", file=sys.stderr)
         return 2
 
     print("Step4: extract to temp (no Mods/, no git)...")
-    url = find_zip_url(body)
+    url = find_zip_url(zip_source)
     print("ZIP URL:", url)
 
     final_url = resolve_redirect(url, token)

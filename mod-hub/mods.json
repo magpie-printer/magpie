@@ -29,7 +29,9 @@
       "details": {
         "category": "Frame and bed",
         "fit": "Uses 2040 extrusion for the bed mounting plate. Accepts two-hole Ender 3 or four-hole POM nuts.",
-        "ender3": true
+        "tasks": [
+          "ender"
+        ]
       }
     },
     {
@@ -82,7 +84,9 @@
           "xy-end-stop",
           "z-axis-lead-screw-mod"
         ],
-        "ender3": true
+        "tasks": [
+          "ender"
+        ]
       }
     },
     {
@@ -117,6 +121,9 @@
         "keywords": [
           "belt rub",
           "belt rubbing"
+        ],
+        "tasks": [
+          "belt"
         ]
       }
     },
@@ -210,7 +217,8 @@
       ],
       "details": {
         "category": "Toolhead",
-        "fit": "Uses the Bondtech LGX Lite v2 and two M3\u00d712 bolts at the belt connector.",
+        "fit": "Fits a Bondtech LGX Lite v2. Two bolts attach it to the belt connector, and three attach the connector to the carriage.",
+        "hardware": "5 M3\u00d712 bolts and 11 M3 nuts for the build, plus 3 more M3\u00d712 bolts for the optional umbilical guide.",
         "keywords": [
           "lgx lite"
         ]
@@ -324,9 +332,12 @@
       ],
       "details": {
         "category": "Z axis",
-        "fit": "Uses three motors with integrated 400 mm lead screws and a dedicated bottom panel for Z tilt.",
+        "fit": "Three independent Z motors for Z tilt.",
+        "hardware": "3 motors with integrated 400 mm lead screws, 8 M3\u00d714 screws, and the independent-motor acrylic bottom panel.",
         "caution": "Keep the Z rods for structure. The author excludes the linear bearings and clamps.",
-        "z_option": true
+        "tasks": [
+          "z"
+        ]
       }
     },
     {
@@ -437,10 +448,13 @@
       ],
       "details": {
         "category": "Z axis",
-        "fit": "Reuses an Ender 3 Z motor, lead screws and coupler with six 608 bearings.",
+        "fit": "Single Ender 3 motor with reused lead screws and coupler.",
+        "hardware": "6 \u00d7 608 bearings, 4 M3\u00d745 mm bolts, and a 5 \u00d7 8 mm coupler from the donor printer.",
         "caution": "Keeps the belt path. The author reports about 5\u20138 mm less Z travel.",
-        "ender3": true,
-        "z_option": true
+        "tasks": [
+          "ender",
+          "z"
+        ]
       }
     },
     {
@@ -507,6 +521,7 @@
       "details": {
         "category": "Toolhead",
         "fit": "Adapts the toolhead for a Sherpa Mini v2 extruder.",
+        "hardware": "2 M3\u00d720 bolts and 2 M3 hex nuts.",
         "caution": "The author\u2019s text guide specifies a Revision 1 toolhead.",
         "fit_source": "Mods/Sherpa Mini v2 Extruder Mod/Readme.txt"
       }
@@ -563,7 +578,9 @@
       ],
       "details": {
         "category": "Z axis",
-        "fit": "Captures the Z tensioner pulley if it lifts out of the track."
+        "fit": "Captures the Z tensioner pulley if it lifts out of the track.",
+        "hardware": "2 M3\u00d740 bolts and 1 M3\u00d78 bolt.",
+        "caution": "Installation requires drilling a hole in the tensioner extension for the M3\u00d78 bolt."
       }
     },
     {
@@ -600,8 +617,12 @@
       ],
       "details": {
         "category": "Z axis",
-        "fit": "Uses a separate screw and NEMA 17 motor, two 608 bearings and a 160 mm GT2 loop.",
-        "z_option": true
+        "fit": "Single NEMA 17 motor coupled to a separate 8 mm lead screw by a short belt.",
+        "hardware": "2 \u00d7 608 bearings, a 160 mm GT2 loop, 20-tooth pulleys with 5 mm and 8 mm bores, and M3 fasteners.",
+        "caution": "Keeps the stock 1 m Z belt. The upper bearing relies on friction and belt tension.",
+        "tasks": [
+          "z"
+        ]
       }
     }
   ]
