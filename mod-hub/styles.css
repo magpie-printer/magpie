@@ -15,6 +15,7 @@ main {
   --edge: #bed0d8;
   --control: #628190;
   --blue: #234e6d;
+  --button-text: #fff;
   --wash: #e0eef4;
   --warning: #78501e;
   color: var(--ink);
@@ -31,6 +32,7 @@ main {
     --edge: #405c6b;
     --control: #89a5b4;
     --blue: #b1def6;
+    --button-text: #14242d;
     --wash: #304b5a;
     --warning: #f2cc95;
   }
@@ -55,6 +57,9 @@ header {
 }
 header a {
   font-size: 13px;
+}
+main > header {
+  padding-inline: max(clamp(12px, 4vw, 30px), calc((100% - 990px) / 2));
 }
 .brand {
   display: flex;
@@ -165,6 +170,15 @@ button,
   font-weight: 750;
   color: var(--blue);
 }
+.instructions,
+.instructions:hover {
+  color: var(--button-text);
+  border-color: var(--blue);
+  background: var(--blue);
+}
+.instructions:hover {
+  text-decoration-thickness: 2px;
+}
 #count {
   font-weight: 750;
   color: var(--dim);
@@ -200,6 +214,7 @@ ul {
 }
 .row-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 5px;
   white-space: nowrap;
 }
@@ -210,7 +225,6 @@ footer {
 .warning {
   color: var(--warning);
 }
-#comparison,
 #empty {
   padding: 11px;
   border: 1px solid var(--edge);
@@ -218,17 +232,8 @@ footer {
   border-radius: 7px;
   margin: 8px 0;
 }
-dl {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 6px 10px;
-  margin: 8px 0 0;
-}
-dt {
-  font-weight: 750;
-}
-dd {
-  margin: 0;
+#comparison {
+  margin: 4px 0 8px;
 }
 dialog {
   max-width: min(94%, 550px);
@@ -268,6 +273,15 @@ footer {
   display: none !important;
 }
 @media (max-width: 510px) {
+  .search {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .search select {
+    width: 100%;
+  }
+  [aria-label="Common builds"] button {
+    padding-inline: 8px;
+  }
   #mods > li {
     grid-template-columns: 40px minmax(0, 1fr);
     gap: 5px 8px;
@@ -285,6 +299,31 @@ footer {
   }
   #mods > li.no-photo .row-actions {
     grid-column: 1;
+  }
+}
+
+@media (min-width: 760px) {
+  #mods.compare-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    border-top: 0;
+  }
+  #mods.compare-grid > li {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px;
+    border: 1px solid var(--edge);
+    border-radius: 8px;
+    background: var(--panel);
+  }
+  #mods.compare-grid > li img {
+    width: 100%;
+    height: 100px;
+  }
+  #mods.compare-grid > li .row-actions {
+    margin-top: auto;
   }
 }
 

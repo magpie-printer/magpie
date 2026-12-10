@@ -56,7 +56,7 @@ function el(tag, text, className) {
 }
 
 function modLink(mod, label = "Instructions") {
-  const link = el("a", label, "button");
+  const link = el("a", label, "button instructions");
   link.href = source("blob", mod.readme);
   link.rel = "noopener";
   link.target = "_blank";
@@ -173,30 +173,13 @@ function modRow(mod) {
   if (caution) copy.append(el("p", caution, "warning"));
 
   const actions = el("div", "", "row-actions");
-  const details = el("button", "Details", "button");
+  const details = el("button", "Parts & files", "button");
   details.type = "button";
   details.setAttribute("aria-label", "Details for " + mod.name);
   details.addEventListener("click", () => showDetails(mod, details));
   actions.append(modLink(mod), details);
   row.append(copy, actions);
   return row;
-}
-
-function compare(matching) {
-  const section = $("comparison");
-  section.hidden = task !== "z" || matching.length < 2;
-  section.querySelector("dl").replaceChildren(
-    ...(section.hidden
-      ? []
-      : matching.flatMap((mod) => {
-          const term = el("dt", mod.name);
-          const definition = el(
-            "dd",
-            [mod.details.fit, mod.details.caution].filter(Boolean).join(" "),
-          );
-          return [term, definition];
-        })),
-  );
 }
 
 function render() {
@@ -238,7 +221,11 @@ function render() {
   $("clear-query").hidden = !query;
   $("clear-scope").hidden = !category && !task;
   $("more").hidden = matching.length <= limit;
-  compare(matching);
+  const comparing = task === "z" && matching.length > 0;
+  $("comparison").hidden = !comparing;
+  $("mods").classList.toggle("compare-grid", comparing && matching.length > 1);
+  if (comparing) $("mods").setAttribute("aria-labelledby", "comparison");
+  else $("mods").removeAttribute("aria-labelledby");
   for (const button of taskButtons)
     button.setAttribute("aria-pressed", button.dataset.task === task);
 

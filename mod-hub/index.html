@@ -21,10 +21,8 @@
         >
       </header>
       <div class="wrap">
-        <h1>Find an upgrade for your build</h1>
-        <p class="lead">
-          Parts, hardware and trade-offs for the Magpie CoreXY.
-        </p>
+        <h1>Find a Magpie mod</h1>
+        <p class="lead">Community upgrades for the Magpie CoreXY.</p>
         <div class="search">
           <label>
             <span>Search Magpie mods</span>
@@ -44,22 +42,15 @@
         </div>
         <div class="actions" role="group" aria-label="Common builds">
           <button type="button" data-task="ender" disabled>
-            Reuse Ender 3 parts
+            Ender 3 reuse
           </button>
-          <button type="button" data-task="belt" disabled>
-            Fix belt rubbing
-          </button>
-          <button type="button" data-task="z" disabled>
-            Compare Z-axis options
-          </button>
+          <button type="button" data-task="belt" disabled>Fix belt rub</button>
+          <button type="button" data-task="z" disabled>Compare Z-axis</button>
         </div>
         <section aria-label="Magpie mods">
           <p id="count" role="status" aria-atomic="true">Loading mods…</p>
           <button type="button" id="retry" hidden>Retry loading mods</button>
-          <section id="comparison" aria-labelledby="comparison-title" hidden>
-            <h2 id="comparison-title">Z-axis options</h2>
-            <dl></dl>
-          </section>
+          <h2 id="comparison" hidden>Z-axis options</h2>
           <div id="empty" hidden>
             <h2>No mods match</h2>
             <p>Try another spelling or remove a filter.</p>
@@ -93,16 +84,12 @@
         <p id="fit"></p>
         <p id="warning" class="warning"></p>
         <p id="formats"></p>
-        <div id="downloads" hidden>
-          <h3>CAD and print files</h3>
-          <ul></ul>
-        </div>
-        <div id="companions" hidden>
-          <h3>Pairs with</h3>
-          <ul></ul>
-        </div>
         <div class="actions">
-          <a id="instructions" class="button" target="_blank" rel="noopener"
+          <a
+            id="instructions"
+            class="button instructions"
+            target="_blank"
+            rel="noopener"
             >Creator instructions</a
           >
           <a id="files" class="button" target="_blank" rel="noopener"
@@ -116,6 +103,14 @@
             hidden
             >Read fitment note</a
           >
+        </div>
+        <div id="downloads" hidden>
+          <h3>CAD and print files</h3>
+          <ul></ul>
+        </div>
+        <div id="companions" hidden>
+          <h3>Pairs with</h3>
+          <ul></ul>
         </div>
       </dialog>
     </main>
