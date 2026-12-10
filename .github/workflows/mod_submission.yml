@@ -29,49 +29,31 @@ jobs:
       - name: Resolve issue number
         id: issue
         shell: bash
+        env:
+          ISSUE_NUMBER: ${{ inputs.issue_number || github.event.issue.number }}
         run: |
-          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
-            echo "number=${{ inputs.issue_number }}" >> $GITHUB_OUTPUT
-          else
-            echo "number=${{ github.event.issue.number }}" >> $GITHUB_OUTPUT
-          fi
+          [[ "$ISSUE_NUMBER" =~ ^[1-9][0-9]*$ ]]
+          echo "number=$ISSUE_NUMBER" >> "$GITHUB_OUTPUT"
 
-      - name: Fetch issue body
+      - name: Resolve the submission attachment
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ steps.issue.outputs.number }}
         run: |
-          body=$(gh api repos/${{ github.repository }}/issues/$ISSUE_NUMBER --jq .body)
-          echo "ISSUE_BODY<<EOF" >> $GITHUB_ENV
-          echo "$body" >> $GITHUB_ENV
-          echo "EOF" >> $GITHUB_ENV
+          issue="repos/$GITHUB_REPOSITORY/issues/$ISSUE_NUMBER"
+          gh api "$issue" > "$RUNNER_TEMP/magpie-issue.json"
+          gh api "$issue/comments" --paginate --slurp > "$RUNNER_TEMP/magpie-comments.json"
+          python3 .github/scripts/find_zip_links.py "$RUNNER_TEMP/magpie-issue.json" "$RUNNER_TEMP/magpie-comments.json" > "$RUNNER_TEMP/magpie-zip-url"
 
-      - name: Step 2 - Inspect zip (debug)
+      - name: Validate and extract mod ZIP
         env:
-          ISSUE_BODY: ${{ env.ISSUE_BODY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python3 -u .github/scripts/inspect_zip.py
+          ISSUE_BODY="$(cat "$RUNNER_TEMP/magpie-zip-url")" python3 -u .github/scripts/extract_zip_temp.py
 
-      - name: Step 3 - Validate zip (data-only)
-        env:
-          ISSUE_BODY: ${{ env.ISSUE_BODY }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build mod folder
         run: |
-          python3 -u .github/scripts/validate_zip.py
-
-      - name: Step 4 - Extract zip to temp
-        env:
-          ISSUE_BODY: ${{ env.ISSUE_BODY }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          python3 -u .github/scripts/extract_zip_temp.py
-
-      - name: Step 5 - Build Mods-compatible folder in temp
-        env:
-          ISSUE_BODY: ${{ env.ISSUE_BODY }}
-        run: |
-          python3 -u .github/scripts/build_mod_folder_temp.py
+          ISSUE_BODY="$(jq -r '.body // ""' "$RUNNER_TEMP/magpie-issue.json")" python3 -u .github/scripts/build_mod_folder_temp.py
 
       - name: Copy into Mods/ (staged output)
         shell: bash
@@ -82,7 +64,10 @@ jobs:
           for d in ".tmp/mod_ready"/*; do
             [ -d "$d" ] || continue
             name="$(basename "$d")"
-            rm -rf "Mods/$name"
+            if [[ -e "Mods/$name" || -L "Mods/$name" ]]; then
+              echo "A mod named $name already exists. Submit its update as a pull request."
+              exit 1
+            fi
             cp -R "$d" "Mods/$name"
             echo "Copied: $name"
           done

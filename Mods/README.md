@@ -1,6 +1,6 @@
 # 🐦 Magpie Mods
 
-This directory is for user-created modifications and improvements for the [Magpie CoreXY 3D Printer](https://github.com/your-username/magpie-printer-project).
+This directory is for user-created modifications and improvements for the [Magpie CoreXY 3D Printer](https://github.com/magpie-printer/magpie).
 
 We encourage the community to contribute their own designs to enhance the functionality, aesthetics, or performance of the printer.
 
@@ -18,6 +18,8 @@ Inside your mod's folder, include a `README.md` file. The Mod Hub scrapes the fi
     * Simple assembly instructions.
     * Any known issues or special considerations.
 	* The name of the submitting author prefixed with `Made by:` so credit appears correctly.
+
+If you know which printer revision the mod fits, what stock parts it replaces, or which other mods it pairs with, include those details and how you verified them. The hub’s optional [build notes](../mod-hub/build-notes.json) show that information alongside the original README.
 
 ### 3. ** PLEASE Include `.step` Files In your submission ** 
 **We require all part files to be submitted in the `.step` format. You can include other things if you want, but STEP has to be in there!**

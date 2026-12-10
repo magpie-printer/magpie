@@ -21,12 +21,21 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.x"
+          python-version: '3.14'
+      - name: Verify catalog and intake
+        run: python -m unittest discover -s scripts -p 'test_mod_hub.py'
+      - name: Fetch mod images
+        run: git lfs pull --include='Mods/**/*.png,Mods/**/*.jpg,Mods/**/*.jpeg' --exclude=''
+        continue-on-error: true
+      - name: Install thumbnail encoder
+        run: python -m pip install Pillow==13.0.0
       - name: Generate Mod Hub data
-        run: python3 scripts/build_mod_hub.py
+        run: python scripts/build_mod_hub.py --thumbnails
       - name: Configure Pages
         uses: actions/configure-pages@v4
       - name: Upload artifact

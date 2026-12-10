@@ -6,6 +6,8 @@
 
 Lets you use a sherpa mini v2 with your Magpie
 
+This mod fits the **Revision 1 Magpie toolhead only**. Keep the stock rear body and front cover.
+
 1. **Modified toolhead midbody** with mounting holes for the Sherpa Mini V2  
 2. **Modified belt connector piece** with one side extended
 

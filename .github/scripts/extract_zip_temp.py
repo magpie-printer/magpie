@@ -1,111 +1,12 @@
 #!/usr/bin/env python3
 import os
-import re
 import sys
 import io
-import stat
 import shutil
 import zipfile
 from pathlib import Path
-from urllib.request import Request, urlopen, build_opener, HTTPHandler
+from validate_zip import download, find_zip_url, resolve_redirect, validate_zip
 
-ZIP_RE = re.compile(
-    r"https://github\.com/user-attachments/files/[^\s\)\"\]]+\.zip(?:\?[^\s\)\"\]]+)?",
-    re.IGNORECASE,
-)
-
-MAX_ZIP_BYTES = 50 * 1024 * 1024
-MAX_FILES = 200
-MAX_SINGLE_FILE_BYTES = 25 * 1024 * 1024
-MAX_TOTAL_UNCOMPRESSED = 200 * 1024 * 1024
-
-ALLOWED_EXTENSIONS = {
-   ".FCstd", ".step", ".stl", ".3mf", ".obj",
-    ".png", ".jpg", ".jpeg", ".webp",
-    ".txt", ".md",
-    ".json", ".yaml", ".yml",
-    ".gcode", ".cfg", ".ini",
-    ".pdf",
-}
-
-class NoRedirect(HTTPHandler):
-    def http_response(self, request, response):
-        return response
-    https_response = http_response
-
-def find_zip_url(body: str) -> str:
-    matches = ZIP_RE.findall(body)
-    if len(matches) != 1:
-        raise RuntimeError(f"Expected exactly 1 zip link, found {len(matches)}")
-    return matches[0]
-
-def resolve_redirect(url: str, token: str) -> str:
-    opener = build_opener(NoRedirect)
-    req = Request(url)
-    req.add_header("Authorization", f"Bearer {token}")
-    req.add_header("User-Agent", "magpie-mod-extractor")
-    resp = opener.open(req)
-    status = getattr(resp, "status", None) or resp.getcode()
-    if status not in (301, 302, 303, 307, 308):
-        return url
-    location = resp.headers.get("Location")
-    if not location:
-        raise RuntimeError("Redirect missing Location header.")
-    return location
-
-def download(url: str) -> bytes:
-    req = Request(url)
-    req.add_header("User-Agent", "magpie-mod-extractor")
-    with urlopen(req) as resp:
-        data = resp.read()
-    if len(data) > MAX_ZIP_BYTES:
-        raise RuntimeError(f"Zip too large: {len(data)} bytes > {MAX_ZIP_BYTES}")
-    return data
-
-def is_symlink(zipinfo: zipfile.ZipInfo) -> bool:
-    mode = (zipinfo.external_attr >> 16) & 0xFFFF
-    return stat.S_ISLNK(mode)
-
-def validate_zip(zf: zipfile.ZipFile) -> None:
-    infos = zf.infolist()
-    file_infos = [i for i in infos if not i.is_dir()]
-    if not file_infos:
-        raise RuntimeError("Zip contains no files.")
-    if len(file_infos) > MAX_FILES:
-        raise RuntimeError(f"Too many files: {len(file_infos)} > {MAX_FILES}")
-
-    total_uncompressed = 0
-    for info in infos:
-        name = info.filename
-
-        if name.startswith("/") or name.startswith("\\"):
-            raise RuntimeError(f"Unsafe absolute path: {name}")
-        if "\\" in name:
-            raise RuntimeError(f"Backslash path separator not allowed: {name}")
-        if ".." in name.split("/"):
-            raise RuntimeError(f"Unsafe parent traversal: {name}")
-
-        parts = [p for p in name.split("/") if p]
-
-        if info.is_dir():
-            continue
-
-        if is_symlink(info):
-            raise RuntimeError(f"Symlinks not allowed: {name}")
-
-        ext = ""
-        if "." in parts[-1]:
-            ext = "." + parts[-1].split(".")[-1].lower()
-        if ext not in ALLOWED_EXTENSIONS:
-            raise RuntimeError(f"Disallowed file type: {name} (ext={ext or 'none'})")
-
-        if info.file_size > MAX_SINGLE_FILE_BYTES:
-            raise RuntimeError(f"File too large: {name} ({info.file_size} bytes)")
-        total_uncompressed += info.file_size
-        if total_uncompressed > MAX_TOTAL_UNCOMPRESSED:
-            raise RuntimeError(f"Total uncompressed too large: {total_uncompressed} bytes")
-
-    # No structural rule: allow flat zips or nested folders
 
 def safe_extract(zf: zipfile.ZipFile, dest: Path) -> None:
     dest.mkdir(parents=True, exist_ok=True)
@@ -115,7 +16,7 @@ def safe_extract(zf: zipfile.ZipFile, dest: Path) -> None:
         name = info.filename
         # Paths already validated; still resolve and guard
         out_path = (dest / name).resolve()
-        if not str(out_path).startswith(str(dest.resolve())):
+        if not out_path.is_relative_to(dest.resolve()):
             raise RuntimeError(f"Unsafe resolved path: {name}")
         out_path.parent.mkdir(parents=True, exist_ok=True)
         with zf.open(info) as src, open(out_path, "wb") as out:
